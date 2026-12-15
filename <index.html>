@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Digital Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <div class="login-icon">📚</div>
+
+        <h1>Digital Library</h1>
+
+        <p class="login-subtitle">
+            College Digital Library & Smart Book Recommendation System
+        </p>
+
+        <form id="loginForm">
+
+            <label>Student Roll Number</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your roll number"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+        <p class="login-footer">
+            Welcome to Our College Library
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- HOME PAGE -->
+
+<div id="mainWebsite" class="hidden">
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            📚 College Digital Library
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#books">Books</a>
+            <a href="#recommend">Recommendations</a>
+            <a href="#reading">My Books</a>
+            <a href="#credits">Credits</a>
+
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Welcome to Digital Library</h1>
+
+            <h2>Learn More. Read More. Grow More.</h2>
+
+            <p>
+                Discover thousands of learning resources
+                and explore books with our Smart Book
+                Recommendation System.
+            </p>
+
+            <a href="#books" class="explore-btn">
+                Explore Books
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2 id="totalBooks">10</h2>
+            <p>Available Books</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>6</h2>
+            <p>Book Categories</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>24/7</h2>
+            <p>Library Access</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>5</h2>
+            <p>Project Members</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOOK LIBRARY -->
+
+    <section class="section" id="books">
+
+        <h1>📖 Explore Our Digital Library</h1>
+
+        <p class="section-description">
+            Search and explore books from different subjects.
+        </p>
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by book name or author..."
+            >
+
+            <button onclick="searchBooks()">
+                Search
+            </button>
+
+        </div>
+
+        <select id="categoryFilter" onchange="filterBooks()">
+
+            <option value="All">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Technology">Technology</option>
+            <option value="Science">Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Database">Database</option>
+            <option value="Business">Business</option>
+
+        </select>
+
+        <div class="book-container" id="bookList"></div>
+
+    </section>
+
+
+    <!-- SMART RECOMMENDATION -->
+
+    <section class="recommend-section" id="recommend">
+
+        <h1>🤖 Smart Book Recommendation System</h1>
+
+        <p>
+            Select your favourite subject and discover
+            recommended books based on your interests.
+        </p>
+
+        <select id="interest">
+
+            <option value="">Select Your Interest</option>
+            <option value="Programming">Programming</option>
+            <option value="Technology">Technology</option>
+            <option value="Science">Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Database">Database</option>
+            <option value="Business">Business</option>
+
+        </select>
+
+        <button onclick="recommendBooks()">
+            Get Recommendations
+        </button>
+
+        <div class="book-container" id="recommendList"></div>
+
+    </section>
+
+
+    <!-- READING LIST -->
+
+    <section class="section reading-section" id="reading">
+
+        <h1>📚 My Reading List</h1>
+
+        <p>
+            Your saved books will appear here.
+        </p>
+
+        <div id="readingList"></div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section">
+
+        <h1>About Our Project</h1>
+
+        <p>
+            The College Digital Library and Smart Book
+            Recommendation System is designed to provide
+            students with easy access to educational books
+            and learning resources.
+
+            This system helps students search for books,
+            explore different categories, and receive
+            book recommendations according to their
+            academic interests.
+        </p>
+
+    </section>
+
+
+    <!-- TEAM CREDITS -->
+
+    <section class="credits-section" id="credits">
+
+        <h1>👨‍💻 Project Team Credits</h1>
+
+        <p class="credit-description">
+            Developed with teamwork, creativity and dedication.
+        </p>
+
+        <div class="team-container">
+
+            <div class="team-card">
+                <div class="member-icon">👩‍💻</div>
+                <h2>Vasavi</h2>
+                <p>26K61A4211</p>
+            </div>
+
+            <div class="team-card">
+                <div class="member-icon">👩‍💻</div>
+                <h2>Kusumanjali</h2>
+                <p>26K61A4212</p>
+            </div>
+
+            <div class="team-card">
+                <div class="member-icon">👨‍💻</div>
+                <h2>Teja</h2>
+                <p>26K61A4213</p>
+            </div>
+
+            <div class="team-card">
+                <div class="member-icon">👨‍💻</div>
+                <h2>Sriram</h2>
+                <p>26K61A4214</p>
+            </div>
+
+            <div class="team-card">
+                <div class="member-icon">👩‍💻</div>
+                <h2>Harshitha</h2>
+                <p>26K61A4215</p>
+            </div>
+
+        </div>
+
+        <h3 class="thankyou">
+            Thank You For Visiting Our Digital Library ❤️
+        </h3>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 College Digital Library
+        </p>
+
+        <p>
+            Smart Book Recommendation System |
+            Student Academic Project
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
